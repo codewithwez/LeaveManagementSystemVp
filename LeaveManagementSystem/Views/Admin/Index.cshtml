@@ -1,0 +1,77 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Total Employees</h5>
+                <h2 class="mb-0">@ViewBag.TotalEmployees</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Active Employees</h5>
+                <h2 class="mb-0">@ViewBag.ActiveEmployees</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">Pending Leaves</h5>
+                <h2 class="mb-0">@ViewBag.PendingLeaves</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">Total Leave Requests</h5>
+                <h2 class="mb-0">@ViewBag.TotalLeaves</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a asp-action="CreateEmployee" class="btn btn-success mb-2 w-100">
+                    <i class="bi bi-plus-circle"></i> Add New Employee
+                </a>
+                <a asp-action="Employees" class="btn btn-primary mb-2 w-100">
+                    <i class="bi bi-people"></i> Manage Employees
+                </a>
+                <a asp-action="LeaveRequests" class="btn btn-warning w-100">
+                    <i class="bi bi-calendar-check"></i> Review Leave Requests
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">System Overview</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-2"><strong>Inactive Employees:</strong> @(ViewBag.TotalEmployees - ViewBag.ActiveEmployees)</p>
+                <p class="mb-2"><strong>Processed Leaves:</strong> @(ViewBag.TotalLeaves - ViewBag.PendingLeaves)</p>
+                <p class="mb-0"><strong>Last Updated:</strong> @DateTime.Now.ToString("MMM dd, yyyy hh:mm tt")</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,79 @@
+﻿@model LeaveManagementSystem.Models.LeaveModel
+@{
+    ViewData["Title"] = "Apply for Leave";
+}
+
+<h2 class="mb-4">Apply for Leave</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="ApplyLeave" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="LeaveType" class="form-label"></label>
+                        <select asp-for="LeaveType" class="form-select" required>
+                            <option value="">-- Select Leave Type --</option>
+                            <option value="Casual">Casual Leave</option>
+                            <option value="Sick">Sick Leave</option>
+                            <option value="Annual">Annual Leave</option>
+                        </select>
+                        <span asp-validation-for="LeaveType" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="StartDate" class="form-label"></label>
+                            <input asp-for="StartDate" type="date" class="form-control" />
+                            <span asp-validation-for="StartDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="EndDate" class="form-label"></label>
+                            <input asp-for="EndDate" type="date" class="form-control" />
+                            <span asp-validation-for="EndDate" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Reason" class="form-label"></label>
+                        <textarea asp-for="Reason" class="form-control" rows="4"
+                                  placeholder="Please provide a reason for your leave request"></textarea>
+                        <span asp-validation-for="Reason" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Submit Leave Request</button>
+                        <a asp-action="MyLeaves" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5 class="card-title">Leave Guidelines</h5>
+                <ul class="small">
+                    <li>Submit leave requests at least 3 days in advance</li>
+                    <li>Casual Leave: Up to 10 days per year</li>
+                    <li>Sick Leave: Medical certificate required for 3+ days</li>
+                    <li>Annual Leave: Must be planned in advance</li>
+                    <li>Pending requests can be edited or cancelled</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Set minimum date to today
+        document.querySelector('input[name="StartDate"]').min = new Date().toISOString().split('T')[0];
+        document.querySelector('input[name="EndDate"]').min = new Date().toISOString().split('T')[0];
+    </script>
+}

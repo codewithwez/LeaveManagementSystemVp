@@ -1,0 +1,102 @@
+﻿@model IEnumerable<LeaveManagementSystem.Models.LeaveModel>
+@{
+    ViewData["Title"] = "Employee Dashboard";
+}
+
+<h2 class="mb-4">Welcome, @ViewBag.Employee.Name</h2>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">Pending Leaves</h5>
+                <h2 class="mb-0">@ViewBag.PendingLeaves</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Approved Leaves</h5>
+                <h2 class="mb-0">@ViewBag.ApprovedLeaves</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Department</h5>
+                <h4 class="mb-0">@ViewBag.Employee.Department</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a asp-action="ApplyLeave" class="btn btn-success mb-2 w-100">
+                    <i class="bi bi-plus-circle"></i> Apply for Leave
+                </a>
+                <a asp-action="MyLeaves" class="btn btn-primary mb-2 w-100">
+                    <i class="bi bi-calendar-check"></i> View My Leaves
+                </a>
+                <a asp-action="Profile" class="btn btn-info w-100">
+                    <i class="bi bi-person"></i> View Profile
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Recent Leave Requests</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Period</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var leave in Model)
+                                {
+                                    string statusClass = leave.Status switch
+                                    {
+                                        "Pending" => "bg-warning",
+                                        "Approved" => "bg-success",
+                                        "Rejected" => "bg-danger",
+                                        _ => "bg-secondary"
+                                    };
+
+                                    <tr>
+                                        <td>@leave.LeaveType</td>
+                                        <td>@leave.StartDate.ToString("MMM dd") - @leave.EndDate.ToString("MMM dd")</td>
+                                        <td><span class="badge @statusClass">@leave.Status</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">No leave requests found.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

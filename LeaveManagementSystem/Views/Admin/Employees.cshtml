@@ -1,0 +1,66 @@
+﻿@model IEnumerable<LeaveManagementSystem.Models.EmployeeModel>
+@{
+    ViewData["Title"] = "Manage Employees";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Manage Employees</h2>
+    <a asp-action="CreateEmployee" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Add New Employee
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>CNIC</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var employee in Model)
+                    {
+                        <tr>
+                            <td>@employee.EmployeeId</td>
+                            <td>@employee.Name</td>
+                            <td>@employee.CNIC</td>
+                            <td>@employee.Email</td>
+                            <td>@employee.Department</td>
+                            <td>@employee.Designation</td>
+                            <td>
+                                @if (employee.IsActive)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Inactive</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-action="EditEmployee" asp-route-id="@employee.EmployeeId"
+                                   class="btn btn-sm btn-primary">Edit</a>
+
+                                <form asp-action="ToggleEmployeeStatus" asp-route-id="@employee.EmployeeId"
+                                      method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm @(employee.IsActive ? "btn-warning" : "btn-success")">
+                                        @(employee.IsActive ? "Deactivate" : "Activate")
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

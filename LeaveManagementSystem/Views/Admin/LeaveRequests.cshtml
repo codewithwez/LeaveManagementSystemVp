@@ -1,0 +1,96 @@
+﻿@model IEnumerable<LeaveManagementSystem.Models.LeaveModel>
+@{
+    ViewData["Title"] = "Leave Requests";
+}
+
+<h2 class="mb-4">Manage Leave Requests</h2>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Leave ID</th>
+                        <th>Employee Name</th>
+                        <th>Leave Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var leave in Model)
+                    {
+                        string statusClass = leave.Status switch
+                        {
+                            "Pending" => "bg-warning",
+                            "Approved" => "bg-success",
+                            "Rejected" => "bg-danger",
+                            _ => "bg-secondary"
+                        };
+
+                        <tr>
+                            <td>@leave.LeaveId</td>
+                            <td>@leave.Employee.Name</td>
+                            <td>@leave.LeaveType</td>
+                            <td>@leave.StartDate.ToString("MMM dd, yyyy")</td>
+                            <td>@leave.EndDate.ToString("MMM dd, yyyy")</td>
+                            <td>
+                                @if (leave.Reason.Length > 50)
+                                {
+                                    @leave.Reason.Substring(0, 50)
+                            
+                                    <text>...</text>
+                                }
+                                else
+                                {
+                                    @leave.Reason
+                                }
+                            </td>
+                            <td>
+                                <span class="badge @statusClass">@leave.Status</span>
+                            </td>
+                            <td>
+                                @if (leave.Status == "Pending")
+                                {
+                                    <form asp-action="ApproveLeave" asp-route-id="@leave.LeaveId"
+                                          method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                    </form>
+
+                                    <form asp-action="RejectLeave" asp-route-id="@leave.LeaveId"
+                                          method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                    </form>
+                                }
+
+                                <a asp-action="EditLeave" asp-route-id="@leave.LeaveId"
+                                   class="btn btn-sm btn-primary">Edit</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-warning {
+        background-color: #ffc107 !important;
+        color: #000;
+    }
+
+    .bg-success {
+        background-color: #28a745 !important;
+        color: #fff;
+    }
+
+    .bg-danger {
+        background-color: #dc3545 !important;
+        color: #fff;
+    }
+</style>
